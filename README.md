@@ -12,8 +12,7 @@ Binary classification of news articles as **Real (0)** or **Fake (1)**. We compa
 Only the article text is used. It is lowercased, and HTML, URLs, the Reuters source tag, punctuation and numbers are removed.
 
 ## Setup
-1. `pip install -r requirements.txt`
-2. Run `notebooks/data_and_baseline.ipynb` in Google Colab to create the splits.
+1. Run `notebooks/data_and_baseline.ipynb` in Google Colab to create the splits.
 3. Run any model notebook with a GPU runtime. Update the Google Drive paths if your folders differ.
 
 ## Training settings
@@ -48,6 +47,18 @@ Inference times were measured in separate Colab sessions, so they are approximat
 
 ## Which model is best?
 **RoBERTa-base** has the highest F1 on both validation and test, but it is the largest model with a measured size. **BERT-base** is a close second. **DistilBERT** is a good trade-off: slightly lower F1, about half the size of RoBERTa and faster. **MiniLM** stays close while being much smaller. **ALBERT** is the smallest transformer but only slightly better than the baseline on validation.
+
+## Evaluation
+![confusion matrices](Images/confusion_matrices.png)
+
+![efficiency comparison](Images/efficiency_comparison.png)
+
+![Lime Correct](Images/lime_correct.png)
+
+![Lime Wrong](Images/lime_wrong.png)
+
+![Metrics Comparison](Images/metrics_comparison.png)
+
 
 ## Error analysis
 Most models have higher precision than recall: they rarely flag real news as fake, but they miss some fake articles. BERT, for example, wrongly flagged 12 real articles and missed 312 fake ones on the test set. On 10 hand-written sentences, RoBERTa got 7 right, including one confident mistake (0.99). This suggests it relies on writing style and does not check facts.
