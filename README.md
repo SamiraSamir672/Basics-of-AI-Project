@@ -49,13 +49,23 @@ Inference times were measured in separate Colab sessions, so they are approximat
 **RoBERTa-base** has the highest F1 on both validation and test, but it is the largest model with a measured size. **BERT-base** is a close second. **DistilBERT** is a good trade-off: slightly lower F1, about half the size of RoBERTa and faster. **MiniLM** stays close while being much smaller. **ALBERT** is the smallest transformer but only slightly better than the baseline on validation.
 
 ## Evaluation
+1- Confusion Matrices
+
 ![confusion matrices](Images/confusion_matrices.png)
+
+2- Efficiency Comparison
 
 ![efficiency comparison](Images/efficiency_comparison.png)
 
+3- LIME Correct
+
 ![Lime Correct](Images/lime_correct.png)
 
+4- LIME Wrong
+
 ![Lime Wrong](Images/lime_wrong.png)
+
+5- Metrics Comparison
 
 ![Metrics Comparison](Images/metrics_comparison.png)
 
