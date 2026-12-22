@@ -45,7 +45,6 @@ Inference times were measured in separate Colab sessions, so they are approximat
 | ALBERT-base | 0.8932 | 0.9186 | 0.8390 | 0.8770 |
 | TF-IDF + Logistic Regression | 0.8681 | 0.8871 | 0.8130 | 0.8484 |
 
-![Model comparison](docs/model_comparison.png)
 
 ## Which model is best?
 **RoBERTa-base** has the highest F1 on both validation and test, but it is the largest model with a measured size. **BERT-base** is a close second. **DistilBERT** is a good trade-off: slightly lower F1, about half the size of RoBERTa and faster. **MiniLM** stays close while being much smaller. **ALBERT** is the smallest transformer but only slightly better than the baseline on validation.
@@ -53,25 +52,14 @@ Inference times were measured in separate Colab sessions, so they are approximat
 ## Error analysis
 Most models have higher precision than recall: they rarely flag real news as fake, but they miss some fake articles. BERT, for example, wrongly flagged 12 real articles and missed 312 fake ones on the test set. On 10 hand-written sentences, RoBERTa got 7 right, including one confident mistake (0.99). This suggests it relies on writing style and does not check facts.
 
-## Explainability
-LIME explanations for one real and one fake sample (RoBERTa):
-
-![LIME explanation](docs/roberta_lime.png)
-
-Training curves and validation confusion matrix:
-
-![RoBERTa validation](docs/roberta_validation_plots.png)
-
-## Trained models
-Download link: _add Google Drive link_
 
 ## Team roles
 
-| Name | Model | Role |
-|---|---|---|
+| Name   | Model | Role |
+|--------|-------|---|
 | Samira | RoBERTa-base | |
-| | BERT-base | |
-| | DistilBERT | |
-| | MiniLM | |
-| | ELECTRA-small | |
-| | ALBERT-base | |
+| Hagar  | BERT-base | |
+| Alaa   | DistilBERT | |
+| Arwa   | MiniLM | |
+| Zeina  | ELECTRA-small | |
+| Aya    | ALBERT-base | |
