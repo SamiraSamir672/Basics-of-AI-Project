@@ -1,0 +1,15 @@
+# Bonus features
+
+| Feature | Where |
+|---|---|
+| FastAPI backend | `api/app.py` (`/health`, `/predict`, `/docs`) |
+| Front end | http://127.0.0.1:8000 |
+| Real-time client | http://127.0.0.1:8000/live |
+| Quantization | `notebooks/quantization.ipynb` (run in Colab) |
+
+## Run the API (Python 3.10+)
+1. Download `Fake_News_Comparison` from Drive and name it `models/`, next to `api/`:
+   `models/RoBERTa/model/`, `models/MiniLM/model/`, `models/MiniLM/minilm_meta.json`, and so on.
+2. `pip install -r api/requirements.txt`
+3. `uvicorn api.app:app`
+4. Wait for all six models to load, then open http://127.0.0.1:8000
